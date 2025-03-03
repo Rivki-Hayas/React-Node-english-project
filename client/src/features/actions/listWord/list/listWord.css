@@ -1,4 +1,4 @@
-.listWordContainer{
+.listWordContainer {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -6,7 +6,8 @@
   padding: 0;
   margin: 0;
 }
-.testFilter{
+
+/* .testFilter{
 width: 364px;
 height: 64px;
 width: 364px;
@@ -19,13 +20,11 @@ justify-content: space-between;
 align-items: center;
 }
 .testFilter button{
-  /* כל הבחנים */
 font-family: 'Heebo';
 font-style: normal;
 font-weight: 700;
 font-size: 24px;
 line-height: 118.09%;
-/* or 28px */
 display: flex;
   align-items: center;
   justify-content: center;
@@ -45,8 +44,155 @@ border: none;
 background: #FFFFFF;
 border-radius: 50px;
 
+} */
+
+
+.testFilter {
+  width: 364px;
+  height: 64px;
+  border-radius: 50px;
+  background-color: rgba(168, 45, 122, 1);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  gap: 10px;
+  /* ריווח בין הכפתורים */
 }
+
+.testFilter button {
+  font-family: "Heebo", sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 44px;
+  /* התאמה לגובה הכפתור */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: none;
+  width: 167px;
+  height: 44px;
+  border-radius: 50px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+/* כפתור נבחר */
+.chosenButton {
+  background: #ffffff;
+  color: rgba(168, 45, 122, 1);
+}
+
+/* כפתור שלא נבחר */
+.notChosenButton {
+  background-color: transparent;
+  color: #ffffff;
+}
+
 table {
+  border-spacing: 0;
+  border-collapse: collapse;
+  width: 1109px;
+  margin-top: 20px;
+  /* מרחיק מעט את הטבלה מלמעלה */
+}
+
+/* עיצוב כותרת הטבלה עם מעבר צבע לאורך */
+.tableHead {
+  background: linear-gradient(to bottom, #A82D7A, #082B93);
+  border-radius: 36px;
+  /* פינות עגולות */
+  width: 100%;
+  height: 72px;
+  border: 3px solid rgba(255, 255, 255, 1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+/* עיצוב התאים בכותרת עם קו לבן בין כל קטגוריה */
+.tableHead th {
+  border-right: 3px solid white;
+  /* קו מפריד לבן */
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  padding: 0;
+  width: 224px;
+  height: 72px;
+}
+
+
+/* עיצוב שורות הטבלה */
+.tableRow {
+
+  width: 100%;
+  height: 48px;
+  background: white;
+  /* רקע לבן רגיל */
+  color: #2D40A8;
+  /* טקסט כחול */
+  /* text-align: center; */
+  margin-bottom: 8px;
+  /* רווח בין השורות */
+  border-radius: 23px;
+  /* פינות מעוגלות גם במצב רגיל */
+  transition: background 0.3s ease-in-out, color 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+/* אפקט מעבר צבע בעת מעבר עכבר */
+.tableRow:hover {
+  background: #2D40A8;
+  /* רקע כחול */
+  width: 1109;
+  height: 48;
+  top: 622px;
+  left: 405px;
+  border-radius: 24px;
+  color: white;
+  /* טקסט לבן */
+  transform: translateY(2px);
+  /* קצת נמוך יותר */
+}
+
+/* שמירת מיושרות של טקסט */
+/* th, td {
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+} */
+
+/* th, td {
+  padding: 0;
+  width: 224px;
+  height: 72px;
+  text-align: center;
+  vertical-align: middle;
+  border: none;
+} */
+
+
+/* עיצוב אייקונים */
+.iconLink {
+  color: #2D40A8;
+  /* צבע כחול כמו הטקסט */
+  font-size: 24px;
+  transition: color 0.3s ease-in-out;
+}
+
+/* שינוי צבע האייקון בעת מעבר */
+.tableRow:hover .iconLink {
+  color: white;
+}
+
+
+
+/* table {
   border-spacing: 0;
   border-collapse: collapse;
 }
@@ -81,4 +227,4 @@ th, td {
 }
 .iconLink{
   color: rgba(255, 255, 255, 1);
-}
+} */

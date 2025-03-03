@@ -58,6 +58,7 @@ const ListWord = ({ todos }) => {
     isLoading = teacherResponse.isLoading;
   }
 
+  const [selected, setSelected] = useState("all");
   const { chosenClass, chosenSchool } = useSchoolAndClass();
   const [searchText, setSearchText] = useState("");
   useEffect(() => {
@@ -322,16 +323,25 @@ if(isLoading)return <LOADING/>
 </defs>
 </svg>
 <div className="testFilter">
-  <button className="chosenButton">כל הבחנים</button>
-  <button className="notChosenButton">בחנים בדוקים</button>
-</div>
+      <button
+        className={selected === "all" ? "chosenButton" : "notChosenButton"}
+        onClick={() => setSelected("all")}
+      >
+בחנים פתוחים      </button>
+      <button
+        className={selected === "checked" ? "chosenButton" : "notChosenButton"}
+        onClick={() => setSelected("checked")}
+      >
+        בחנים בדוקים
+      </button>
+    </div>
 <div>
 <table>
   <thead className="tableHead">
     <tr>
-      <th className="jj">תאריך</th>
-      <th>על המבחן</th>
+      <th>תאריך</th>
       <th>ציון</th>
+      <th>על המבחן</th>
       <th>תוספות</th>
     </tr>
   </thead>
@@ -339,8 +349,8 @@ if(isLoading)return <LOADING/>
     {filteredRows.map((row) => (
       <tr className="tableRow" key={row.id}>
         <td>{row.date}</td>
+        <td>{row.mark}</td>
         <td>{row.title}</td>
-        <td>{row.grade}</td>
         <td>{<NavLink to={`/dash/play/${row.id}`}><MdSportsEsports className="iconLink"/></NavLink>}</td>
       </tr>
     ))}
